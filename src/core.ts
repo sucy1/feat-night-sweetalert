@@ -25,6 +25,11 @@ import {
   setDefaults,
 } from './modules/options';
 
+import queue, {
+  QueueOptions,
+  QueueController,
+} from './modules/queue';
+
 export type SwalParams = (string|Partial<SwalOptions>)[];
 
 export interface SweetAlert {
@@ -34,6 +39,7 @@ export interface SweetAlert {
   setActionValue? (opts: string|ActionOptions): void,
   stopLoading? (): void,
   setDefaults? (opts: object): void,
+  queue? (steps: (Partial<SwalOptions>|string)[], options?: QueueOptions): QueueController,
 };
 
 const swal:SweetAlert = (...args) => {
@@ -61,5 +67,6 @@ swal.getState = getState;
 swal.setActionValue = setActionValue;
 swal.stopLoading = stopLoading;
 swal.setDefaults = setDefaults;
+swal.queue = queue;
 
 export default swal;
